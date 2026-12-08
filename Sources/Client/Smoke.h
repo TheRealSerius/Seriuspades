@@ -64,7 +64,7 @@ namespace spades {
 		 *                           the base one plane beneath (a vanilla
 		 *                           packet cannot say it without a
 		 *                           capture or a drop nobody made)
-		 *     7  Rocket       S->C  x y z and the direction it flies,
+		 *    10  Rocket       S->C  x y z and the direction it flies,
 		 *                           three floats apiece: the launch alone,
 		 *                           the whole flight the client's own
 		 */
@@ -270,8 +270,10 @@ namespace spades {
 			 * it flies, the flight itself this client's own from the
 			 * first tick - the drift, the collision, the burst. Only
 			 * drawn, like the smoke: what the rocket means for the game
-			 * is the server's alone. */
-			static constexpr std::uint8_t kSubRocket = 7;
+			 * is the server's alone. The ids 7, 8 and 9 stay with the
+			 * boss module of the tower defense branch; this one keeps
+			 * clear of them. */
+			static constexpr std::uint8_t kSubRocket = 10;
 
 			/** The stop flag for a new smoke; an id in use stops the old one. */
 			std::shared_ptr<bool> Start(int id);
