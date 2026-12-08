@@ -24,7 +24,7 @@ every id registered or proposed in aosprotocol as of 13 November 2026.
 | 3      | Turrets     | Server -> Client | 3 + 9 n |
 | 4      | Turret Shot | Server -> Client | 3    |
 | 5      | Core        | Server -> Client | 6    |
-| 7      | Rocket      | Server -> Client | 25   |
+| 10     | Rocket      | Server -> Client | 25   |
 
 ## What smoke is
 
@@ -208,7 +208,7 @@ its own StateData said.
 | Y             | UShort        | `262`    | |
 | Z             | UByte         | `36`     | The plane of the column's top, the same cell StateData names; the base the client draws as a tent stands one plane beneath. |
 
-## Sub ID 7: Rocket
+## Sub ID 10: Rocket
 
 A rocket's launch: where it starts from and the direction it flies, and
 nothing else. The whole flight is the client's own from the first tick:
@@ -217,10 +217,13 @@ meets a block, or at the end of its range if it meets none. Only drawn,
 like the smoke: what the rocket means for the game is the server's alone
 to say. Sent to clients that claimed version 4.
 
+Sub IDs 7, 8 and 9 belong to the boss module, carried on the tower
+defense branch; the rocket keeps clear of them.
+
 | Field Name    | Field Type    | Example  | Notes |
 |---------------|---------------|----------|-------|
 | Packet ID     | UByte         | `0x7F`   | Always `0x7F`. |
-| Sub Packet ID | UByte         | `7`      | Always `7` for this sub-packet. |
+| Sub Packet ID | UByte         | `10`     | Always `10` for this sub-packet. |
 | X             | LE Float      | `256.5`  | Where it starts from, in world coordinates. |
 | Y             | LE Float      | `256.5`  | |
 | Z             | LE Float      | `60.0`   | As everywhere, Z grows downwards. |
