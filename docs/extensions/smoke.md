@@ -7,7 +7,7 @@ colour and an opacity, of a size, for a time.
 | ------------: | ------------- |
 | Extension ID: | `0x3F`        |
 | Packet ID:    | `0x7F`        |
-| Version:      | 3             |
+| Version:      | 4             |
 | Type:         | `HAS_PACKETS` |
 
 Written in the style of [aosprotocol](https://github.com/zerospades/aosprotocol)'s
@@ -24,6 +24,7 @@ every id registered or proposed in aosprotocol as of 13 November 2026.
 | 3      | Turrets     | Server -> Client | 3 + 9 n |
 | 4      | Turret Shot | Server -> Client | 3    |
 | 5      | Core        | Server -> Client | 6    |
+| 7      | Rocket      | Server -> Client | 25   |
 
 ## What smoke is
 
@@ -206,6 +207,26 @@ its own StateData said.
 | X             | UShort        | `271`    | The core's cell. |
 | Y             | UShort        | `262`    | |
 | Z             | UByte         | `36`     | The plane of the column's top, the same cell StateData names; the base the client draws as a tent stands one plane beneath. |
+
+## Sub ID 7: Rocket
+
+A rocket's launch: where it starts from and the direction it flies, and
+nothing else. The whole flight is the client's own from the first tick:
+the slight drop, the drift that grows after a way, the burst where it
+meets a block, or at the end of its range if it meets none. Only drawn,
+like the smoke: what the rocket means for the game is the server's alone
+to say. Sent to clients that claimed version 4.
+
+| Field Name    | Field Type    | Example  | Notes |
+|---------------|---------------|----------|-------|
+| Packet ID     | UByte         | `0x7F`   | Always `0x7F`. |
+| Sub Packet ID | UByte         | `7`      | Always `7` for this sub-packet. |
+| X             | LE Float      | `256.5`  | Where it starts from, in world coordinates. |
+| Y             | LE Float      | `256.5`  | |
+| Z             | LE Float      | `60.0`   | As everywhere, Z grows downwards. |
+| Direction X   | LE Float       | `0.0`    | The way it flies; the client normalizes it. |
+| Direction Y   | LE Float       | `1.0`    | |
+| Direction Z   | LE Float       | `0.0`    | A negative Z climbs. |
 
 ## Examples
 
